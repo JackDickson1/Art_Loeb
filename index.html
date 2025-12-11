@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8" />
+	<title>The Art Loeb Trail</title>
+	<meta name='viewport' content='initial-scale=1,maximum-scale=1,user-scalable=no' />
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.css" />
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+	<link href="https://fonts.googleapis.com/css?family=Noto+Sans" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Lora" rel="stylesheet">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-ajax/2.1.0/leaflet.ajax.min.js"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+			background: whitesmoke;
+			font-family: "Noto Sans", sans-serif;
+			color: #3d3d3d;
+		}
+
+		h1 {
+			position: absolute;
+			margin-top: 0;
+			top: 10px;
+			left: 45px;
+			font-size: 2em;
+			font-family: "Lora", serif;
+			letter-spacing: .04em;
+			padding: 10px 15px;
+			background: rgba(256, 256, 256);
+			border: 1px solid grey;
+			border-radius: 3px;
+			z-index: 800;
+		}
+
+		h2, h3 {
+			font-family: "Lora", serif;
+			letter-spacing: .04em;
+		}
+
+		#map {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			width: 100%;
+		}
+
+		section {
+			position: absolute;
+			bottom: 20px;
+			left: 10px;
+			width: 280px;
+			margin: 20px auto;
+			padding: 0 15px;
+			background: rgba(256, 256, 256);
+			border: 1px solid grey;
+			border-radius: 3px;
+			z-index: 800;
+		}
+
+		
+		.legend {
+			position: absolute;
+			bottom: 20px;
+			right: 20px;
+			background: white;
+			padding: 10px 14px;
+			border-radius: 5px;
+			border: 1px solid #999;
+			line-height: 24px;
+			font-size: 14px;
+			width: 120px;
+		}
+
+		.legend i {
+			font-size: 20px;
+			margin-right: 8px;
+		}
+
+		.trail-line {
+			transition: 0.25s ease;
+		}
+
+		.trail-line:hover {
+			filter: drop-shadow(0 0 6px #ffffff);
+			stroke-width: 10 !important;
+		}
+		
+	</style>
+</head>
+
+<body>
+
+	<h1>Art Loeb Trail</h1>
+
+	<div id='map'></div>
+
+	<section style="margin-left:auto; margin-right:auto; width:460px; height: 600px; overflow-y: scroll;">
+		<h2>About Art Loeb's Legacy</h2>
+		<h3> - Excerpt from the WNC Magazine</h3>
+
+        <p>On a November day 40 years ago, a dedication ceremony attended by 300 on the banks of the Davidson River near Brevard officially opened the Art Loeb Trail. </p>
+        
+        <p>The 30-mile footpath is bisected by the Blue Ridge Parkway and crosses some of the highest peaks in Pisgah National Forest, including Black Balsam Knob, and Tennent and Pilot mountains. Serious backpackers and casual hikers have explored portions of this revered trail, but few may realize how this popular track came to be or the story of the Philadelphia native from whom the trail gets its name.</p>
+
+            In 1936, at 26, Art Loeb graduated from Yale and moved to Brevard to work at Ecusta paper mill. The demands of his job as general manager, coupled with raising a family, left little time to pursue other interests. But a heart attack in his mid-40s forced him to find a healthy hobby. Following doctors orders, Loeb walked—initially on the track at Brevard College and eventually in the woods.
+
+            Typically clad in a wool Pendleton shirt, hiking boots, and carrying a worn leather day-pack and hiking stick made of Carolina silverbell, Loeb spent nearly every weekend exploring new trails. “Dad had a quiet demeanor, but he loved people. Mostly he loved sharing his passion for the mountains,” remembers Joan Dickson, one of his three daughters.</p>
+
+
+        <p>While his regular jaunts restored his health, “He enjoyed the challenge of finding trails,” says Joan. “He was always looking for links.” Among his favorite projects was joining scattered sections of trail with the help of hiking partner Keith Argow. At this time, the U.S. Forest Service managed few trails, so there were no blazes, and trail junctions were ambiguous.
+
+            During his hikes, Loeb found enough junctures to connect Davidson River Campground in Brevard with Daniel Boone Boy Scout Camp in Haywood County. Sadly, he didn’t live to see the trail system develop as a public resource. In 1968, at age 54, he was diagnosed with a brain tumor and died later that year. Picking up where he left off, the Carolina Mountain Club and U.S. Forest Service blazed the path the following summer and named it after him.
+
+            On the day of the dedication, two-dozen friends, family, and hiking partners walked in Loeb’s honor from the John Rock Fish Station (now the state fish hatchery) to the ceremony held at the trailhead. “It was not somber. It was the opposite,” says son-in-law John Dickson. “Everyone was so pleased the trail was happening.”
+
+            And four decades later, hikers are still walking in his footsteps. </p>
+
+        <p>Article Link<a href="https://wncmagazine.com/feature/trailblazer"> Here</a></p>
+
+        <p>Map authored by Jack Dickson</p>
+
+	</section>
+
+	<script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
+	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+	<script>
+		
+		var map = L.map('map', {
+			center: [35.318435, -82.831597],
+			zoom: 12
+		});
+
+		var Esri_WorldTopoMap = L.tileLayer(
+			'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+			{
+				attribution: 'Tiles © Esri'
+			}
+		).addTo(map);
+
+		L.control.scale({
+    metric: false,     
+    imperial: true     
+}).addTo(map);
+	</script>
+
+	
+	<script>
+		
+		fetch("assets/trail2.geojson")
+			.then(r => r.json())
+			.then(data => {
+
+				
+				function getIcon(type) {
+					let faClass, color;
+
+					switch (type) {
+						case "Water":
+						case "Spring":
+							faClass = "fa-droplet";
+							color = "#007bff";
+							break;
+						case "Campground":
+							faClass = "fa-tent";
+							color = "#28a745";
+							break;
+						case "Shelter":
+							faClass = "fa-person-shelter";
+							color = "#ff6600";
+							break;
+						case "Trailhead":
+							faClass = "fa-person-hiking";
+							color = "#8e44ad";
+							break;
+						default:
+							faClass = "fa-circle";
+							color = "black";
+					}
+
+					return L.divIcon({
+						html: `<i class="fa-solid ${faClass}" style="font-size:24px; color:${color};"></i>`,
+						className: "",
+						iconSize: [30, 30],
+						iconAnchor: [15, 30]
+					});
+				}
+
+			
+			let pointLayer = L.geoJSON(data, {
+   			 filter: f => f.geometry.type === "Point",
+
+				pointToLayer: function (feature, latlng) {
+					let type = feature.properties.Type;
+					return L.marker(latlng, { icon: getIcon(type) });
+				},
+
+				onEachFeature: function (feature, layer) {
+					let props = feature.properties;
+
+				
+					let html = `
+						<div style="text-align:center;">
+							<h3 style="margin-bottom:8px;">
+								${props.Name || "Unnamed Point"}
+							</h3>
+					`;
+
+					if (props.photo) {
+						html += `
+							<img src="${props.photo}"
+								alt="${props.Name}"
+								style="width:260px; border-radius:8px; margin-top:6px;">
+						`;
+					}
+
+					html += `</div>`; 
+
+					layer.bindPopup(html);
+				}
+			}).addTo(map);
+
+
+		
+				let trailLayer = L.geoJSON(data, {
+					filter: f =>
+						f.geometry.type === "LineString" ||
+						f.geometry.type === "MultiLineString",
+
+					style: function () {
+						return {
+							color: "#444444",
+							weight: 6,
+							opacity: 0.9,
+							className: "trail-line"
+						};
+					}
+				}).addTo(map);
+
+
+			
+				const legend = L.control({ position: "bottomright" });
+
+				legend.onAdd = function () {
+					let div = L.DomUtil.create("div", "legend");
+					div.innerHTML = `
+						<b>Legend</b><br>
+						<i class="fa-solid fa-droplet" style="color:#007bff"></i> Water Source<br>
+						<i class="fa-solid fa-tent" style="color:#28a745"></i> Campground<br>
+						<i class="fa-solid fa-person-shelter" style="color:#ff6600"></i> Shelter<br>
+						<i class="fa-solid fa-person-hiking" style="color:#8e44ad"></i> Trailhead<br>
+						<hr>
+						<div style="width:30px; height:6px; background:#444; display:inline-block; margin-right:6px;"></div> Trail
+					`;
+					return div;
+				};
+
+				legend.addTo(map);
+
+			});
+	</script>
+
+</body>
+</html>
